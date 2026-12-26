@@ -21,6 +21,8 @@ jobs:
         with:
           accept-android-sdk-licenses: true
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Verify 97-entry prayer database
+        run: node -e "const fs=require('fs'),z=require('zlib');const a=JSON.parse(z.gunzipSync(Buffer.from(fs.readFileSync('www/content/duas97.json.gz.b64','utf8').trim(),'base64')).toString('utf8'));if(a.length!==97)throw new Error('Expected 97 entries, got '+a.length);console.log('Verified '+a.length+' prayer entries')"
       - name: Install npm packages
         run: npm install
       - name: Generate Android project
